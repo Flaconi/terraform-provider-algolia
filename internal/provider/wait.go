@@ -22,6 +22,11 @@ func (a *apiClient) waitForTask(ctx context.Context, indexName string, taskID in
 		if err != nil {
 			return false, err
 		}
+		// The client returns neither a response nor an error when the context ends while
+		// a response arrives. Poll then returns the context's error.
+		if res == nil {
+			return false, nil
+		}
 		return res.Status == search.TASK_STATUS_PUBLISHED, nil
 	})
 }
