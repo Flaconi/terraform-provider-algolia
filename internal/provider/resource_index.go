@@ -608,7 +608,7 @@ func resourceIndexCreate(ctx context.Context, d *schema.ResourceData, m interfac
 			if err != nil {
 				return diag.FromErr(err)
 			}
-			if _, err := apiClient.searchClient.WaitForTask(primaryIndexName, res.TaskID); err != nil {
+			if err := apiClient.waitForTask(ctx, primaryIndexName, res.TaskID); err != nil {
 				return diag.FromErr(err)
 			}
 		}
@@ -619,7 +619,7 @@ func resourceIndexCreate(ctx context.Context, d *schema.ResourceData, m interfac
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -643,7 +643,7 @@ func resourceIndexUpdate(ctx context.Context, d *schema.ResourceData, m interfac
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(d.Id(), res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, d.Id(), res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -677,7 +677,7 @@ func resourceIndexDelete(ctx context.Context, d *schema.ResourceData, m interfac
 			if err != nil {
 				return diag.FromErr(err)
 			}
-			if _, err := apiClient.searchClient.WaitForTask(primaryIndexName, updateReplicasRes.TaskID); err != nil {
+			if err := apiClient.waitForTask(ctx, primaryIndexName, updateReplicasRes.TaskID); err != nil {
 				return diag.FromErr(err)
 			}
 			// The primary's replicas list is updated, but the replica index itself may still
@@ -693,7 +693,7 @@ func resourceIndexDelete(ctx context.Context, d *schema.ResourceData, m interfac
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err := apiClient.searchClient.WaitForTask(indexName, deleteIndexRes.TaskID); err != nil {
+	if err := apiClient.waitForTask(ctx, indexName, deleteIndexRes.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 

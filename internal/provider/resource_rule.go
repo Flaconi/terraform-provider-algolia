@@ -300,7 +300,7 @@ func resourceRuleCreate(ctx context.Context, d *schema.ResourceData, m interface
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -332,7 +332,7 @@ func resourceRuleUpdate(ctx context.Context, d *schema.ResourceData, m interface
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -353,7 +353,7 @@ func resourceRuleDelete(ctx context.Context, d *schema.ResourceData, m interface
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 

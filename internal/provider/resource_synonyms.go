@@ -100,7 +100,7 @@ func resourceSynonymsCreate(ctx context.Context, d *schema.ResourceData, m inter
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -126,7 +126,7 @@ func resourceSynonymsUpdate(ctx context.Context, d *schema.ResourceData, m inter
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -142,7 +142,7 @@ func resourceSynonymsDelete(ctx context.Context, d *schema.ResourceData, m inter
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(d.Id(), res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, d.Id(), res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
