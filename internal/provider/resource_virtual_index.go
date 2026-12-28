@@ -585,7 +585,7 @@ func resourceVirtualIndexCreate(ctx context.Context, d *schema.ResourceData, m i
 			mutexKV.Unlock(ctx, algoliaIndexMutexKey(apiClient.appID, primaryIndexName))
 			return diag.FromErr(err)
 		}
-		if _, err := apiClient.searchClient.WaitForTask(primaryIndexName, res.TaskID); err != nil {
+		if err := apiClient.waitForTask(ctx, primaryIndexName, res.TaskID); err != nil {
 			mutexKV.Unlock(ctx, algoliaIndexMutexKey(apiClient.appID, primaryIndexName))
 			return diag.FromErr(err)
 		}
@@ -597,7 +597,7 @@ func resourceVirtualIndexCreate(ctx context.Context, d *schema.ResourceData, m i
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -622,7 +622,7 @@ func resourceVirtualIndexUpdate(ctx context.Context, d *schema.ResourceData, m i
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err = apiClient.searchClient.WaitForTask(indexName, res.TaskID); err != nil {
+	if err = apiClient.waitForTask(ctx, indexName, res.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
@@ -654,7 +654,7 @@ func resourceVirtualIndexDelete(ctx context.Context, d *schema.ResourceData, m i
 		if err != nil {
 			return diag.FromErr(err)
 		}
-		if _, err := apiClient.searchClient.WaitForTask(primaryIndexName, updateReplicasRes.TaskID); err != nil {
+		if err := apiClient.waitForTask(ctx, primaryIndexName, updateReplicasRes.TaskID); err != nil {
 			return diag.FromErr(err)
 		}
 	}
@@ -662,7 +662,7 @@ func resourceVirtualIndexDelete(ctx context.Context, d *schema.ResourceData, m i
 	if err != nil {
 		return diag.FromErr(err)
 	}
-	if _, err := apiClient.searchClient.WaitForTask(indexName, deleteIndexRes.TaskID); err != nil {
+	if err := apiClient.waitForTask(ctx, indexName, deleteIndexRes.TaskID); err != nil {
 		return diag.FromErr(err)
 	}
 
